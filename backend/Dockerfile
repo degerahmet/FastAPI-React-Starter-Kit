@@ -2,7 +2,7 @@
 
 # Stage 1: install dependencies into a virtualenv. Only pyproject.toml is copied,
 # so this layer stays cached until dependencies change.
-FROM python:3.12-slim AS deps
+FROM python:3.15-slim AS deps
 
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
@@ -24,7 +24,7 @@ EOF
 RUN pip install -r requirements.txt
 
 # Stage 2: slim runtime image running as a non-root user.
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
