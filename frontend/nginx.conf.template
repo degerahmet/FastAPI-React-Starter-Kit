@@ -1,0 +1,25 @@
+# The nginx image fills in ${PORT} and ${BACKEND_URL} from the environment at startup.
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Hashed build assets never change, so browsers can cache them for a long time.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Client-side routing: unknown paths load the app, which shows its own 404 page.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
