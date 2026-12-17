@@ -2,12 +2,12 @@
 
 A small, production-minded starter for FastAPI, React, and PostgreSQL with auth and a CRUD example, running in Docker in under two minutes.
 
-[![CI](https://github.com/degerahmet/fastapi-react-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/degerahmet/fastapi-react-starter/actions/workflows/ci.yml)
+[![CI](https://github.com/degerahmet/FastAPI-React-Starter-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/degerahmet/FastAPI-React-Starter-Kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab.svg)](https://www.python.org/)
 [![Node 24](https://img.shields.io/badge/node-24-5fa04e.svg)](https://nodejs.org/)
 
-> Using this as a template? Replace `YOUR_USERNAME` in the badge links above with your GitHub user or organization.
+> Created your own repo from this template? Point the CI badge and the clone URL below at your repository.
 
 ## Screenshot
 
@@ -34,7 +34,7 @@ _Screenshot coming soon. Add yours at `docs/screenshot.png`._
 You need Docker with Compose v2.
 
 ```bash
-git clone https://github.com/degerahmet/fastapi-react-starter.git && cd fastapi-react-starter
+git clone https://github.com/degerahmet/FastAPI-React-Starter-Kit.git && cd FastAPI-React-Starter-Kit
 cp .env.example .env
 docker compose up
 ```
